@@ -26,6 +26,9 @@ com.kiwibrowser.browser
 org.cromite.cromite
 com.danosito.afterbird
 com.rosan.installer.x.revived
+
+com.android.dialer
+com.android.messaging
 "
 
 # AppOps that we allow
