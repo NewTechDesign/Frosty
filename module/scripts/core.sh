@@ -6,6 +6,7 @@ MODVER=$(grep "^version=" "$MODDIR/module.prop" 2>/dev/null | cut -d= -f2)
 LOGDIR="$MODDIR/logs"
 SERVICES_LOG="$LOGDIR/services.log"
 RAM_LOG="$LOGDIR/ram.log"
+MT_LOG="$LOGDIR/multitask.log"
 TWEAKS_LOG="$LOGDIR/kernel_tweaks.log"
 PROPS_LOG="$LOGDIR/props.log"
 BS_LOG="$LOGDIR/battery_saver.log"
@@ -32,31 +33,52 @@ mkdir -p "$LOGDIR" "$MODDIR/config" "$MODDIR/tmp" "$MODDIR/backup"
 
 log_service() { printf '[%s] %s\n' "$(date '+%H:%M:%S')" "$1" >> "$SERVICES_LOG"; }
 log_ram()     { printf '[%s] %s\n' "$(date '+%H:%M:%S')" "$1" >> "$RAM_LOG"; }
+log_mt()      { printf '[%s] %s\n' "$(date '+%H:%M:%S')" "$1" >> "$MT_LOG"; }
 log_tweak()   { printf '[%s] %s\n' "$(date '+%H:%M:%S')" "$1" >> "$TWEAKS_LOG"; }
 log_props()   { printf '[%s] %s\n' "$(date '+%H:%M:%S')" "$1" >> "$PROPS_LOG"; }
-log_bss()     { printf '[%s] %s\n' "$(date '+%H:%M:%S')" "$1" >> "$BS_LOG"; }
 
 load_prefs() { [ -f "$USER_PREFS" ] && . "$USER_PREFS"; }
 
 _bool() { [ "$1" = "1" ] && echo "true" || echo "false"; }
 
+_PERSIST_BACKUP="$MODDIR/backup/persist_props.txt"
+
 _set_prop() {
+  case "$1" in
+    persist.*)
+      grep -q "^$1=" "$_PERSIST_BACKUP" 2>/dev/null || \
+        printf '%s=%s\n' "$1" "$(getprop "$1")" >> "$_PERSIST_BACKUP"
+      ;;
+  esac
   if command -v resetprop >/dev/null 2>&1; then
     resetprop "$1" "$2"
     return $?
   fi
   case "$1" in
-    ro.*) setprop "$1" "$2" 2>/dev/null; return 1 ;;
+    ro.*) setprop "$1" "$2" >/dev/null 2>&1; return 1 ;;
   esac
   setprop "$1" "$2" 2>/dev/null
 }
 
 _del_prop() {
-  command -v resetprop >/dev/null 2>&1 && resetprop --delete "$1" 2>/dev/null || true
+  local _orig="" _had=0
+  if grep -q "^$1=" "$_PERSIST_BACKUP" 2>/dev/null; then
+    _had=1
+    _orig=$(grep "^$1=" "$_PERSIST_BACKUP" | cut -d= -f2-)
+    grep -v "^$1=" "$_PERSIST_BACKUP" > "${_PERSIST_BACKUP}.tmp" 2>/dev/null
+    mv -f "${_PERSIST_BACKUP}.tmp" "$_PERSIST_BACKUP"
+  fi
+  if command -v resetprop >/dev/null 2>&1; then
+    if [ -n "$_orig" ]; then resetprop "$1" "$_orig"; else resetprop --delete "$1" 2>/dev/null; fi
+  elif [ "$_had" = "1" ]; then
+    setprop "$1" "$_orig" 2>/dev/null
+  fi
+  return 0
 }
 
 _devcfg_backup() {
   local _ns="$1" _key="$2"
+  command -v device_config >/dev/null 2>&1 || return 0
   grep -qF "${_ns}.${_key}=" "$DEVCFG_BACKUP" 2>/dev/null && return
   local _cur
   _cur=$(device_config get "$_ns" "$_key" 2>/dev/null)
@@ -79,15 +101,17 @@ _devcfg_restore() {
   fi
 }
 
-get_fg_pkg() {
-  local _pkg
-  _pkg=$(dumpsys activity activities 2>/dev/null \
-    | grep -m1 "mResumedActivity\|topResumedActivity" \
-    | sed -n 's/.*{[^ ]* [^ ]* \([^/]*\)\/.*/\1/p' | tr -d ' ')
-  if [ -z "$_pkg" ]; then
-    _pkg=$(dumpsys window windows 2>/dev/null \
-      | grep -m1 "mCurrentFocus\|mFocusedWindow" \
-      | sed -n 's/.*{[^ ]* [^ ]* \([^/]*\)\/.*/\1/p' | tr -d ' ')
-  fi
-  printf '{"pkg":"%s"}\n' "${_pkg:-}"
+_clamp_minutes() {
+  local _n="$1"
+  case "$_n" in ''|*[!0-9]*) echo "$2"; return ;; esac
+  [ "${#_n}" -gt 4 ] && { echo 1440; return; }
+  _n=$((10#$_n))
+  [ "$_n" -lt 1 ] && _n=1
+  [ "$_n" -gt 1440 ] && _n=1440
+  echo "$_n"
+}
+
+_valid_pkg() {
+  case "$1" in ''|*[!A-Za-z0-9_.]*|[!A-Za-z]*) return 1 ;; esac
+  return 0
 }

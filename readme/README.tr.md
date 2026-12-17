@@ -22,26 +22,24 @@
 
 </div>
 
-<div align="center">
-<img src="images/tr.png" width="600">
-</div>
-
 ## Genel Bakış
 
-Frosty, GMS hizmetlerini dondurarak, sistem genelinde Doze iyileştirmeleri uygulayarak ve ekran kapalı davranışını otomatikleştirerek pil ömrünü optimize eder. Her şeyi WebUI üzerinden yapılandırabilirsiniz.
+Frosty, GMS'yi dondurarak ve izole ederek, sistem genelinde Doze iyileştirmeleri uygulayarak ve ekran kapalı davranışını otomatikleştirerek pil ömrünü optimize eder. Her şeyi WebUI üzerinden yapılandırabilirsiniz.
 
 ## Özellikler
 
 - **GMS Dondurma**: 8 kategori genelinde GMS hizmetlerini devre dışı bırakın.
-- **App Doze**: İstediğiniz herhangi bir uygulamayı Android'in Doze güç tasarrufu istisna listesinden çıkarın. Eski özel GMS Doze geçişinin yerini alarak GMS de buradan seçilebilir.
-- **Deep Doze**: Tüm uygulamalar için agresif arka plan kısıtlamaları (Orta / Maksimum).
-- **Ekran Kapalı Optimizasyonu**: Seçili bağlantıları (Wi-Fi, Bluetooth, mobil veri, konum) devre dışı bırakır ve yapılandırılabilir bir ekran kapalı gecikmesinden sonra isteğe bağlı olarak RAM temizleyiciyi çalıştırır, kilit açıldığında her şeyi geri yükler.
+- **GMS İzolatörü**: Yalnızca Google uygulamalarını kısıtlar, üç seviyede, cihaz kilitliyken (Minimum / Orta / Maksimum)
+- **App Doze**: İstediğiniz herhangi bir uygulamayı Android'in Doze güç tasarrufu istisna listesinden çıkarın. Uygulamaları seçin, "Uygula"ya dokunun ve bir kez yeniden başlatın. GMS de buradan seçilebilir.
+- **Deep Doze**: Cihaz kilitliyken tüm uygulamalar için arka plan kısıtlamaları (Minimum / Orta / Maksimum)
+- **Ekran Kapalı Optimizasyonu**: Seçili bağlantıları (Wi-Fi, Bluetooth, veri, NFC, konum, sensörler, panel düşük güç modu) devre dışı bırakır ve cihaz yapılandırılabilir bir süre boyunca kilitli kaldıktan sonra isteğe bağlı olarak RAM temizleyiciyi çalıştırır, kilit açıldığında geri yükler
 - **Google İzlemeyi Devre Dışı Bırakma**: GMS analizlerini, Clearcut telemetrisini, Phenotype sorgulamalarını ve reklam izlemeyi devre dışı bırakır.
 - **Çekirdek (Kernel) Ayarları**: Zamanlayıcı (scheduler), VM, ağ ve hata ayıklama optimizasyonları.
-- **RAM İyileştirici**: ZRAM otomatik ayarı, LMK/LMKD/PSI eşikleri, OEM reclaim devre dışı bırakma, VM bellek parametreleri (Orta / Maksimum), yapılandırılabilir RAM Temizleyici, Çoklu görev profili (Performans / Dengeli / Güç Tasarrufu).
+- **RAM İyileştirici**: ZRAM otomatik ayarı, LMK/LMKD/PSI eşikleri, OEM reclaim devre dışı bırakma, VM bellek parametreleri (Orta / Maksimum), yapılandırılabilir RAM Temizleyici.
 - **Sistem Props**: RAM ve pilden tasarruf etmek için hata ayıklama (debug) özelliklerini devre dışı bırakın.
 - **Günlükleri Sonlandırma**: Pili tüketen günlük (log) ve hata ayıklama işlemlerini zorla durdurun.
-- **Pil Tasarrufu Ayarlayıcı**: Etkinken Android'in yerleşik pil tasarrufunun ne yapacağını özelleştirin, açıkken maksimum yenileme hızını koruma seçeneği de dahil.
+- **Pil Tasarrufu Ayarlayıcı**: Etkinken Android'in yerleşik pil tasarrufunun ne yapacağını özelleştirin; açıkken maksimum yenileme hızını koruma seçeneği dahil.
+- **Hazır Ayarlar ve Görünüm**: Güvenli / Orta / Aşırı / Fabrika Ayarı hazır ayarlar, 19 renk paleti, cam stilleri, AMOLED siyah.
 
 ## Kurulum
 
@@ -57,18 +55,6 @@ Frosty, GMS hizmetlerini dondurarak, sistem genelinde Doze iyileştirmeleri uygu
 
 > [!NOTE]
 > KernelSU/APatch üzerinde Frosty sıcak kurulum ister. Yöneticiniz destekliyorsa, yeniden başlatmak yerine kurulumdan sonra WebUI'yi yenileyin. Bir şeyler ters görünüyorsa yeniden başlatın. Magisk her zaman yeniden başlatma gerektirir.
-
-
-## Kullanım
-
-Root yöneticinizden WebUI'yi açın:
-
-- **Sistem İnce Ayarları**: Çekirdek ayarları, sistem Props, bulanıklığı devre dışı bırakma, günlükleri sonlandırma, izleme engelleme, RAM iyileştirici ve temizleyici.
-- **Doze**: Uygulama seçici ile App Doze, seviye seçici ve beyaz liste düzenleyicisi ile Deep Doze.
-- **Ekran Kapalı Optimizasyonu**: Bağlantı başına geçişler, gecikme zamanlayıcıları, kilit açıldığında geri yükleme.
-- **GMS Kategorileri**: Ayrı ayrı GMS hizmet gruplarını dondurun, veya henüz istediğiniz durumda olmayanları toplu işlemek için Tümünü etkinleştir / Tümünü devre dışı bırak kullanın.
-- **Pil Tasarrufu Ayarlayıcı**: Pil tasarrufu davranışına ince ayar yapın.
-- **İçe / Dışa Aktar**: Tam yapılandırmanızı yedekleyin ve geri yükleyin.
 
 ## GMS Kategorileri
 
@@ -88,20 +74,44 @@ Root yöneticinizden WebUI'yi açın:
 | ⌚ **Giyilebilir Cihazlar** | Wear OS, Google Fit, fitness takibi |
 | 🎮 **Oyunlar** | Play Oyunlar başarımları, skor tabloları, bulut kayıtları |
 
+## GMS İzolatörü
+
+Yalnızca Google uygulamalarını kısıtlar (Play Services, Play Store, Android Auto ve diğerleri). Kilit açıldığında her şey geri yüklenir.
+
+| Seviye | Ne yapar |
+|-------|--------------|
+| **Minimum** | Google yardımcı uygulamalarını her zaman sessiz tutar. Push ve Play Store çalışmaya devam eder. |
+| **Orta** | Cihaz 5 dakika boyunca kilitliyken Google uygulamalarının arka planda uyumasına da izin verir. |
+| **Maksimum** | Kilitliyken Google'ın ağını da keser, bu yüzden push kilit açılana kadar bekler. Play Services ile aynı kimliği paylaşan uygulamalar da kesilir. |
+
 ## Deep Doze Seviyeleri
 
-Her iki seviye de Doze sabitlerini yeniden yazar, cihaz kilitliyken IDLE durumuna zorlar, 5 dakika kilitli kaldıktan sonra bir wakelock sonlandırıcı çalıştırır ve Android 13+ üzerinde JobScheduler flex-idle politikasını etkinleştirir. Kısıtlamalar ekran durumunu değil kilit durumunu izler: saati kontrol etmek veya ambient ekrana bakmak hiçbir şeyi sıfırlamaz, sadece kilidi açmak sıfırlar. **Maksimum** ayrıca `restricted` standby bucket'ını kullanır (Orta `rare` kullanır), `WAKE_LOCK`'u reddeder, kilitliyken hareket sensörünü devre dışı bırakır ve uygulama sırasında wakelock'ları anında sonlandırır.
+Her seviye Doze sabitlerini yeniden yazar ve Android 13+ üzerinde JobScheduler flex-idle'ı etkinleştirir. Kısıtlamalar ekran durumunu değil kilit durumunu izler. Kilidi açmak her değişikliği geri yükler.
+
+- **Minimum**: daha kısa Doze zaman aşımları ve `frequent` standby bucket'ı.
+- **Orta**: 5 dakika kilitli kaldıktan sonra bir wakelock sonlandırıcı çalışır, IDLE zorlanır ve uygulamalar `rare` bucket'ına geçer.
+- **Maksimum**: aynısı `restricted` bucket'ı ile. Ayrıca kısıtlı uygulamalar için `WAKE_LOCK`'u reddeder, kilitliyken ve ekran kapalıyken varsayılan telefon uygulaması hariç her uygulama için sensör erişimini (kaldır-uyandır dahil) engeller ve uygulama sırasında wakelock'ları anında sonlandırır.
 
 ## RAM İyileştirici
 
-ZRAM sıkıştırmasını, LMK / LMKD / PSI eşiklerini, OEM reclaim düğümlerini ve VM bellek parametrelerini otomatik olarak ayarlar. **Maksimum** LMK ağırlıklarını ~%60-70 yukarı ölçekler ve daha proaktif LMKD/PSI eşikleri kullanır. Çoklu görev profili (Performans / Dengeli / Güç Tasarrufu), ActivityManager'ın anında devam ettirmeye hazır tuttuğu arka plan uygulamalarının sayısını ayrı olarak kontrol eder.
+ZRAM sıkıştırmasını, LMK / LMKD / PSI eşiklerini, OEM reclaim düğümlerini ve VM bellek parametrelerini otomatik olarak ayarlar. **Maksimum** LMK ağırlıklarını ~%50-70 yukarı ölçekler ve daha proaktif LMKD/PSI eşikleri kullanır. Çoklu görev profili (Performans / Dengeli / Güç Tasarrufu), ActivityManager'ın anında devam ettirmeye hazır tuttuğu arka plan uygulamalarının sayısını ayrı olarak kontrol eder.
 ## SSS
 
 **S: Bildirimlerim neden gecikiyor?**
-C: App Doze ve Deep Doze arka plan etkinliğini kısıtlar. Mesajlaşma uygulamalarınızı WebUI'deki Deep Doze beyaz listesine ekleyin. GMS/Firebase'in kendisi varsayılan olarak beyaz listededir, bu nedenle push teslimatı bozulmadan kalır, ancak üçüncü taraf mesajlaşma uygulamalarının yine de WebUI'deki Deep Doze beyaz listesine eklenmesi gerekir.
+C: App Doze ve Deep Doze arka plan etkinliğini kısıtlar. GMS/Firebase'in kendisi varsayılan olarak beyaz listededir, bu yüzden push teslimatı bozulmaz; ancak üçüncü taraf mesajlaşma uygulamalarının WebUI'deki Deep Doze beyaz listesine eklenmesi yine gerekir. GMS İzolatörü, Orta veya Maksimum seviyedeyken cihaz kilitliyken push'u da geciktirebilir.
+
+
+**S: Özellikleri kapatmak yerine modülü yöneticide devre dışı bırakırsam ne olur?**  
+C: Frosty bir sonraki önyüklemede çalışmayı durdurur, ancak halihazırda yazdığı ayarlar (Doze sabitleri, standby bucket'ları, app ops, sistem ayarları) yerinde kalır ve monitörleri yeniden başlatana kadar çalışmaya devam eder. Önce WebUI'de özellikleri kapatın, sonra modülü devre dışı bırakın. Modülü kaldırmak Frosty'nin kaldırma geri almasını bir sonraki önyüklemede çalıştırır.
 
 **S: GMS Doze nereye gitti?**
-C: Artık App Doze'un bir parçası. App Doze seçiciyi açın ve GMS'i seçin; aynı etkiyi sağlayan birleşik bir arayüzdür.
+C: Artık App Doze'un bir parçası. App Doze seçiciyi açın ve GMS'i seçin.
+
+**S: Frosty, Device Health Services / Adaptif Pil ile birlikte çalışır mı?**  
+C: Evet. Device Health Services'i devre dışı bırakmanıza veya kullanım erişimini iptal etmenize gerek yok. Android, root'tan ayarlanan standby bucket'larının öngörülen değişiklikler tarafından geçersiz kılınmasına izin vermez, yani ikisi çakışmaz.
+
+**S: App Doze, KernelSU/APatch üzerinde metamodül gerektirir mi?**  
+C: Tercihen evet, daha az tespit için. Metamodül olmadan Frosty, XML overlay'lerini kendisi bind mount eder.
 
 **S: Bu, Google Play Hizmetleri olmadan çalışır mı?**
 C: Çekirdek Ayarları, Sistem Props, Bulanıklığı Devre Dışı Bırakma, Günlükleri Sonlandırma, RAM İyileştirici ve Temizleyici, ve Deep Doze sorunsuz çalışır. GMS özellikleri GMS gerektirir.
@@ -116,6 +126,7 @@ C: Hayır. Varsayılan olarak her şey kapalıdır. Yalnızca ihtiyacınız olan
 - **Azyrn** [DeepDoze Enforcer](https://github.com/Azyrn/DeepDoze-Enforcer)
 - **MoZoiD** [GMS Bileşeni Devre Dışı Bırakma Betiği](https://t.me/MoZoiDStack/137)
 - **s1m** [SaverTuner](https://codeberg.org/s1m/savertuner)
+- **Rama-X2** [GMS Breaker Miyabi Core](https://github.com/Rama-X2/gms-breaker-miyabi-core), GMS İzolatörü'nün ilham kaynağı
 - [xizt158](https://github.com/xizt159) birçok kaliteli katkı için
 
 ## Lisans
